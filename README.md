@@ -146,3 +146,11 @@ python main.py
 ## License
 
 See [LICENSE](./LICENSE).
+
+
+## 金融与量化项目
+
+如果你也关注金融市场、量化交易或交易工具，欢迎查看我在 [TokiQuantLab](https://github.com/TokiQuantLab) 发布的项目。
+
+- [Toki Finance Daily · 财经日报](https://github.com/TokiQuantLab/toki-finance-daily) — 财经新闻、经济日历与市场数据，整理成日报长图和研究网页。
+- [TokiQuantLab EA · MT5 交易助手](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — 在 MT5 图表上绘图、分批挂单和管理仓位，提供模拟账户体验版。
