@@ -130,3 +130,11 @@ The primary focus is workflow decomposition and cross-system orchestration: turn
 ## License
 
 See [LICENSE](./LICENSE).
+
+
+## Finance and Quantitative Projects
+
+If you’re interested in financial markets, quantitative trading, or trading tools, explore my work at [TokiQuantLab](https://github.com/TokiQuantLab).
+
+- [Toki Finance Daily](https://github.com/TokiQuantLab/toki-finance-daily) — A daily market brief with financial news, economic events, and technical data.
+- [TokiQuantLab EA](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — An MT5 workspace for charting, batch orders, and position management, with a demo-account edition.
