@@ -2,7 +2,7 @@
 
 [简体中文](./README.md) | [English](./README_en.md)
 
-A configurable video-processing and publishing workflow for multi-platform content operations.
+Video Mover is a Python workflow for content teams that combines video processing, metadata generation, scheduling, and multi-platform publishing.
 
 The project connects file monitoring, media processing, metadata generation, scheduling, and platform-specific publishing in one pipeline. It explores how repetitive content operations can be made more consistent and observable. Each stage is an independent module that can be combined, replaced, or disabled as needed.
 
