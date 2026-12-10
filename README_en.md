@@ -28,44 +28,6 @@ Drop a video you have permission to publish into the watched folder. The workflo
   <em>Application UI (click the cover to watch the demo video on Bilibili)</em>
 </p>
 
-## Context
-
-Multi-platform publishing often involves disconnected manual steps: receiving assets, normalizing media, preparing copy, scheduling posts, and uploading the same content through different interfaces. This creates repetitive work and inconsistent execution.
-
-Video Mover models these steps as composable tasks that can be automated, monitored, and extended. The goal is not to replace the creative work, but to hand deterministic, repetitive labor — processing, copy drafts, scheduling, publishing — to a pipeline, keeping humans on asset selection and final content review.
-
-## Capabilities
-
-- **Directory watching and job triggers**: continuously monitors source folders with Watchdog and starts processing jobs as new files arrive; supports unattended 24/7 operation.
-- **Content differentiation toolbox**: a configurable FFmpeg/OpenCV processing chain covering auto subtitles, custom titles, background music (BGM), picture-in-picture (PIP), silent-clip removal, mirroring, rotation, cropping, fade in/out, quality adjustments, and dozens of visual operations such as background blur, frame swapping, color shifting, and texture noise. Every feature is independently configurable and freely composable, aimed at re-creation and asset-normalization scenarios.
-- **GPU acceleration**: uses NVIDIA hardware encoding on compatible machines to significantly shorten batch processing time.
-- **AI-assisted copy drafts**: integrates Alibaba Cloud Bailian LLM to analyze video content and draft titles and tags, which are reviewed by a human before publishing.
-- **Job queues and scheduling**: configures task queues and publishing timetables through APScheduler with unified execution state.
-- **Multi-platform publishing adapters**: Playwright-driven browser automation for TikTok, Douyin, Kuaishou, Bilibili, WeChat Channels, and Xiaohongshu, reusing login sessions and filling upload forms automatically.
-- **Extensible architecture**: plugins and handlers extend processing steps and upload adapters; adding a platform or a processing feature does not require changing the core flow.
-- **Logging and status**: full task logs and execution status for failure diagnosis and process review.
-
-## Workflow
-
-```text
-Content input
-    -> File watcher
-    -> Video processing
-    -> Metadata generation
-    -> Scheduling
-    -> Platform adapters
-    -> Execution logs
-```
-
-## Technical Design
-
-- `main.py`: orchestration, file management, scheduling, and plugin entry point
-- `Dedup/`: FFmpeg- and OpenCV-based media processing (implements the toolbox features above)
-- `Upload/`: platform adapters and account configuration
-- `my_apps.yaml`: application and network settings (input folders, target platforms, proxy, schedules)
-
-Core technologies: Python, FFmpeg, OpenCV, Playwright, Watchdog, APScheduler, and LLM APIs.
-
 ## Quick Start
 
 ### Requirements
@@ -108,16 +70,50 @@ python main.py
 
 The program opens a browser and starts the tasks; complete the first login as prompted, then the pipeline runs automatically.
 
+## Context
+
+Multi-platform publishing often involves disconnected manual steps: receiving assets, normalizing media, preparing copy, scheduling posts, and uploading the same content through different interfaces. This creates repetitive work and inconsistent execution.
+
+Video Mover models these steps as composable tasks that can be automated, monitored, and extended. The goal is not to replace the creative work, but to hand deterministic, repetitive labor — processing, copy drafts, scheduling, publishing — to a pipeline, keeping humans on asset selection and final content review.
+
+## Capabilities
+
+- **Directory watching and job triggers**: continuously monitors source folders with Watchdog and starts processing jobs as new files arrive; supports unattended 24/7 operation.
+- **Content differentiation toolbox**: a configurable FFmpeg/OpenCV processing chain covering auto subtitles, custom titles, background music (BGM), picture-in-picture (PIP), silent-clip removal, mirroring, rotation, cropping, fade in/out, quality adjustments, and dozens of visual operations such as background blur, frame swapping, color shifting, and texture noise. Every feature is independently configurable and freely composable, aimed at re-creation and asset-normalization scenarios.
+- **GPU acceleration**: uses NVIDIA hardware encoding on compatible machines to significantly shorten batch processing time.
+- **AI-assisted copy drafts**: integrates Alibaba Cloud Bailian LLM to analyze video content and draft titles and tags, which are reviewed by a human before publishing.
+- **Job queues and scheduling**: configures task queues and publishing timetables through APScheduler with unified execution state.
+- **Multi-platform publishing adapters**: Playwright-driven browser automation for TikTok, Douyin, Kuaishou, Bilibili, WeChat Channels, and Xiaohongshu, reusing login sessions and filling upload forms automatically.
+- **Extensible architecture**: plugins and handlers extend processing steps and upload adapters; adding a platform or a processing feature does not require changing the core flow.
+- **Logging and status**: full task logs and execution status for failure diagnosis and process review.
+
+## Workflow
+
+```text
+Content input
+    -> File watcher
+    -> Video processing
+    -> Metadata generation
+    -> Scheduling
+    -> Platform adapters
+    -> Execution logs
+```
+
+## Technical Design
+
+- `main.py`: orchestration, file management, scheduling, and plugin entry point
+- `Dedup/`: FFmpeg- and OpenCV-based media processing (implements the toolbox features above)
+- `Upload/`: platform adapters and account configuration
+- `my_apps.yaml`: application and network settings (input folders, target platforms, proxy, schedules)
+
+Core technologies: Python, FFmpeg, OpenCV, Playwright, Watchdog, APScheduler, and LLM APIs.
+
 ## Current Limitations
 
 - Platform adapters may require updates when third-party pages or interfaces change.
 - Some upstream dependencies have version-specific compatibility requirements.
 - The project does not yet include comprehensive automated tests or CI.
 - API keys, cookies, and account configuration must never be committed to the repository.
-
-## What This Project Demonstrates
-
-The primary focus is workflow decomposition and cross-system orchestration: turning file watching, media processing, LLM calls, scheduling, and browser automation into an observable, recoverable pipeline — defining task boundaries, integrating third-party systems, recording failures, and leaving clear extension points. It is not intended as a showcase of a single media-processing algorithm. Details such as "upstream libraries need manual patches to stay compatible with live platform interfaces" also illustrate the hidden integration costs typical of real-world automation projects.
 
 ## 📂 More Projects
 
@@ -131,14 +127,12 @@ The primary focus is workflow decomposition and cross-system orchestration: turn
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — Experimental video re-creation tool based on high-frame-rate blending
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — Netease Cloud Music desktop downloader: QR login, queue, ID3 tagging
 
+## Get in touch
+
+If Video Mover saved you time publishing videos, I’d appreciate a star. I’d also love to hear how you organize your footage and publishing schedule.
+
+My email and other projects are on [my GitHub profile](https://github.com/toki-plus). You’re welcome to email me about working together, too.
+
 ## License
 
 See [LICENSE](./LICENSE).
-
-## Save this project
-
-Star this project to keep the media processing, scheduling, and publishing workflow handy for your next setup.
-
-## About the author
-
-Explore my other tools, MetaTrader projects, and market research on [Toki’s GitHub profile](https://github.com/toki-plus).

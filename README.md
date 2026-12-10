@@ -28,44 +28,6 @@
   <em>软件界面（点击封面跳转 B 站观看演示视频）</em>
 </p>
 
-## 项目背景
-
-跨平台内容运营通常包含多个相互割裂的步骤：素材进入、格式处理、文案整理、发布时间安排和逐平台上传。重复的人工操作不仅耗时，也容易造成命名、参数和发布记录不一致。
-
-Video Mover 将这些步骤抽象为可组合的任务模块，以便对流程进行自动化、监控和扩展。项目的目标不是替代创作环节，而是把"处理—文案—调度—发布"这类确定性的重复劳动交给流水线，让人保留在素材选择与内容终审环节。
-
-## 主要能力
-
-- <strong>目录监听与任务触发</strong>：基于 Watchdog 持续监听指定素材目录，新文件进入后自动触发处理任务，支持 7×24 小时无人值守运行。
-- <strong>内容差异化处理工具箱</strong>：基于 FFmpeg / OpenCV 的可配置处理链，覆盖自动字幕、自定义标题、背景音乐（BGM）、画中画（PIP）、静音剪辑、镜像、旋转、裁剪、淡入淡出、画质调整，以及背景模糊、帧交换、颜色偏移、纹理噪声等数十种视觉处理项。所有功能独立可配、自由组合，服务于二次创作与素材规范化场景。
-- <strong>GPU 加速</strong>：在兼容环境下调用 NVIDIA 显卡进行硬件编码加速，显著缩短批量处理时间。
-- <strong>AI 文案草稿生成</strong>：接入阿里云百炼大模型，分析视频内容后生成标题与标签草稿，发布前由人工终审确认后使用。
-- <strong>任务队列与定时调度</strong>：通过 APScheduler 配置任务队列与发布时间表，统一维护执行状态。
-- <strong>多平台发布适配</strong>：基于 Playwright 的浏览器自动化，适配 TikTok、抖音、快手、哔哩哔哩、视频号和小红书等平台的上传流程，自动完成登录态复用与表单填写。
-- <strong>可扩展架构</strong>：通过插件与 Handler 结构扩展处理步骤及上传适配器，新增平台或处理项无需改动主流程。
-- <strong>日志与状态记录</strong>：完整记录任务日志与执行状态，便于失败定位与流程复盘。
-
-## 工作流
-
-```text
-Content input
-    -> File watcher
-    -> Video processing
-    -> Metadata generation
-    -> Scheduling
-    -> Platform adapters
-    -> Execution logs
-```
-
-## 技术设计
-
-- `main.py`：任务编排、文件管理、调度与插件入口
-- `Dedup/`：基于 FFmpeg、OpenCV 的视频处理模块（对应上方工具箱的各项处理）
-- `Upload/`：各平台上传适配器与账号配置
-- `my_apps.yaml`：应用与网络参数配置（输入目录、目标平台、代理、调度等）
-
-主要技术：Python、FFmpeg、OpenCV、Playwright、Watchdog、APScheduler、LLM API。
-
 ## 快速开始
 
 ### 环境要求
@@ -108,16 +70,50 @@ python main.py
 
 程序会自动打开浏览器并执行任务，按提示完成首次登录即可进入自动化流程。
 
+## 项目背景
+
+跨平台内容运营通常包含多个相互割裂的步骤：素材进入、格式处理、文案整理、发布时间安排和逐平台上传。重复的人工操作不仅耗时，也容易造成命名、参数和发布记录不一致。
+
+Video Mover 将这些步骤抽象为可组合的任务模块，以便对流程进行自动化、监控和扩展。项目的目标不是替代创作环节，而是把"处理—文案—调度—发布"这类确定性的重复劳动交给流水线，让人保留在素材选择与内容终审环节。
+
+## 主要能力
+
+- <strong>目录监听与任务触发</strong>：基于 Watchdog 持续监听指定素材目录，新文件进入后自动触发处理任务，支持 7×24 小时无人值守运行。
+- <strong>内容差异化处理工具箱</strong>：基于 FFmpeg / OpenCV 的可配置处理链，覆盖自动字幕、自定义标题、背景音乐（BGM）、画中画（PIP）、静音剪辑、镜像、旋转、裁剪、淡入淡出、画质调整，以及背景模糊、帧交换、颜色偏移、纹理噪声等数十种视觉处理项。所有功能独立可配、自由组合，服务于二次创作与素材规范化场景。
+- <strong>GPU 加速</strong>：在兼容环境下调用 NVIDIA 显卡进行硬件编码加速，显著缩短批量处理时间。
+- <strong>AI 文案草稿生成</strong>：接入阿里云百炼大模型，分析视频内容后生成标题与标签草稿，发布前由人工终审确认后使用。
+- <strong>任务队列与定时调度</strong>：通过 APScheduler 配置任务队列与发布时间表，统一维护执行状态。
+- <strong>多平台发布适配</strong>：基于 Playwright 的浏览器自动化，适配 TikTok、抖音、快手、哔哩哔哩、视频号和小红书等平台的上传流程，自动完成登录态复用与表单填写。
+- <strong>可扩展架构</strong>：通过插件与 Handler 结构扩展处理步骤及上传适配器，新增平台或处理项无需改动主流程。
+- <strong>日志与状态记录</strong>：完整记录任务日志与执行状态，便于失败定位与流程复盘。
+
+## 工作流
+
+```text
+Content input
+    -> File watcher
+    -> Video processing
+    -> Metadata generation
+    -> Scheduling
+    -> Platform adapters
+    -> Execution logs
+```
+
+## 技术设计
+
+- `main.py`：任务编排、文件管理、调度与插件入口
+- `Dedup/`：基于 FFmpeg、OpenCV 的视频处理模块（对应上方工具箱的各项处理）
+- `Upload/`：各平台上传适配器与账号配置
+- `my_apps.yaml`：应用与网络参数配置（输入目录、目标平台、代理、调度等）
+
+主要技术：Python、FFmpeg、OpenCV、Playwright、Watchdog、APScheduler、LLM API。
+
 ## 当前限制
 
 - 平台页面和接口发生变化时，上传适配器可能需要同步更新。
 - 部分上游依赖存在版本兼容要求，建议固定依赖版本并使用隔离环境。
 - 项目尚未建立完整的自动化测试与 CI，生产使用前应进行小规模验证。
 - API Key、Cookie 和账号配置不应提交到 Git 仓库。
-
-## 项目价值
-
-本项目重点验证的是跨工具、跨平台工作流的拆解与编排能力：如何把文件监听、媒体处理、LLM 调用、定时调度和浏览器自动化串成一条可观测、可恢复的流水线，包括任务边界设计、第三方系统适配、失败日志和后续扩展，而非单一的视频处理算法。其中"上游库需要打补丁才能兼容真实平台接口"这类工程细节，也正是自动化项目落地时最常见的隐性成本。
 
 ## 📂 更多项目
 
@@ -130,14 +126,6 @@ python main.py
 - [auto-usps-tracker](https://github.com/toki-plus/auto-usps-tracker) — 跨境电商批量物流追踪与 Excel 报告自动化
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — 基于高帧率抽帧混合的视频再创作实验工具
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — 网易云音乐下载桌面应用：扫码登录、下载队列、ID3 元数据写入
-
-## License
-
-See [LICENSE](./LICENSE).
-
-## 收藏项目
-
-下次配置多平台发布流程时，可以给本项目点个 Star，方便回来查处理、排期和发布三个环节。
 
 ## 特别鸣谢
 
@@ -155,6 +143,12 @@ See [LICENSE](./LICENSE).
   <a href="https://www.ipwo.net/?ref=githubvideomover">访问入口</a>
 </p>
 
-## 作者主页
+## 联系我
 
-想看我做的其他工具，或对金融市场和量化交易感兴趣，欢迎访问 [Toki 的 GitHub 主页](https://github.com/toki-plus)。
+如果 Video Mover 帮你省下了发视频的时间，欢迎点个 Star。你是怎么管素材、排发布时间的？有空也可以来和我聊聊。
+
+[我的 GitHub 主页](https://github.com/toki-plus)上有联系方式和其他项目。有合作想法也可以发邮件给我。
+
+## 许可证
+
+详见仓库中的 [LICENSE](./LICENSE)。
