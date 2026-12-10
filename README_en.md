@@ -1,12 +1,32 @@
-# Video Mover: An Automated Multi-Platform Content Distribution Pipeline
+# Video Mover · Multi-platform video publishing
 
-[简体中文](./README.md) | [English](./README_en.md)
+[简体中文](./README.md)
 
-Video Mover is a Python workflow for content teams that combines video processing, metadata generation, scheduling, and multi-platform publishing.
+Take a video from a local folder to multiple publishing queues. Video Mover connects folder monitoring, media processing, title and tag drafts, scheduled publishing, and task logs for creators and small content teams.
 
-The project connects file monitoring, media processing, metadata generation, scheduling, and platform-specific publishing in one pipeline. It explores how repetitive content operations can be made more consistent and observable. Each stage is an independent module that can be combined, replaced, or disabled as needed.
+Public Python source and sample configuration. The repository includes Windows launch scripts. Check each platform’s current login and publishing requirements before connecting it.
 
-> Use this project only with content and accounts you are authorized to manage. Users are responsible for complying with copyright requirements, platform policies, and applicable laws.
+Use accounts you are authorized to manage and media you have permission to publish.
+
+## Example workflow
+
+Drop a video you have permission to publish into the watched folder. The workflow prepares the media, generates draft metadata, and runs the configured uploads. The log shows which steps finished and where you need to intervene.
+
+## Screenshots and demo
+
+<p align="center">
+  <img src="./images/cover_script.png" alt="Script execution" width="800"/>
+  <br>
+  <em>Script execution in progress</em>
+</p>
+
+<p align="center">
+  <a href="https://www.bilibili.com/video/BV1txQeYyEEz" target="_blank">
+    <img src="./images/cover_demo.png" alt="Application UI demo" width="800"/>
+  </a>
+  <br>
+  <em>Application UI (click the cover to watch the demo video on Bilibili)</em>
+</p>
 
 ## Context
 
@@ -24,22 +44,6 @@ Video Mover models these steps as composable tasks that can be automated, monito
 - **Multi-platform publishing adapters**: Playwright-driven browser automation for TikTok, Douyin, Kuaishou, Bilibili, WeChat Channels, and Xiaohongshu, reusing login sessions and filling upload forms automatically.
 - **Extensible architecture**: plugins and handlers extend processing steps and upload adapters; adding a platform or a processing feature does not require changing the core flow.
 - **Logging and status**: full task logs and execution status for failure diagnosis and process review.
-
-## 📸 Screenshots
-
-<p align="center">
-  <a href="https://www.bilibili.com/video/BV1txQeYyEEz" target="_blank">
-    <img src="./images/cover_demo.png" alt="Application UI demo" width="800"/>
-  </a>
-  <br>
-  <em>Application UI (click the cover to watch the demo video on Bilibili)</em>
-</p>
-
-<p align="center">
-  <img src="./images/cover_script.png" alt="Script execution" width="800"/>
-  <br>
-  <em>Script execution in progress</em>
-</p>
 
 ## Workflow
 
@@ -131,10 +135,10 @@ The primary focus is workflow decomposition and cross-system orchestration: turn
 
 See [LICENSE](./LICENSE).
 
+## Save this project
 
-## Finance and Quantitative Projects
+Star this project to keep the media processing, scheduling, and publishing workflow handy for your next setup.
 
-If you’re interested in financial markets, quantitative trading, or trading tools, explore my work at [TokiQuantLab](https://github.com/TokiQuantLab).
+## About the author
 
-- [Toki Finance Daily](https://github.com/TokiQuantLab/toki-finance-daily) — A daily market brief with financial news, economic events, and technical data.
-- [TokiQuantLab EA](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — An MT5 workspace for charting, batch orders, and position management, with a demo-account edition.
+Explore my other tools, MetaTrader projects, and market research on [Toki’s GitHub profile](https://github.com/toki-plus).
