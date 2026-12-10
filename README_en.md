@@ -8,6 +8,8 @@ Public Python source and sample configuration. The repository includes Windows l
 
 Use accounts you are authorized to manage and media you have permission to publish.
 
+[Quick start](#quick-start) · [Screenshots](#screenshots-and-demo) · [Workflow](#using-the-interface-and-workflow) · [Contact](#contact)
+
 ## Example workflow
 
 Drop a video you have permission to publish into the watched folder. The workflow prepares the media, generates draft metadata, and runs the configured uploads. The log shows which steps finished and where you need to intervene.
@@ -70,6 +72,20 @@ python main.py
 
 The program opens a browser and starts the tasks; complete the first login as prompted, then the pipeline runs automatically.
 
+## Using the interface and workflow
+
+### Media folders and schedules
+
+Set up the input folder, processed-media folder, time zone, and schedule first. The watcher records file changes in the log. Scheduled jobs pick up and process files from their configured time window.
+
+### Media preparation and copy
+
+Start with one short video you are authorized to publish. Inspect the output dimensions, subtitles, and music, then review the title and tag drafts. Revise the inputs or configuration before scheduling an upload.
+
+### Publishing and logs
+
+A separate script handles uploads. The logs show the media stage, when the uploader starts, and its exit status. Check the platform dashboard to confirm whether a post is submitted, published, or under review.
+
 ## Context
 
 Multi-platform publishing often involves disconnected manual steps: receiving assets, normalizing media, preparing copy, scheduling posts, and uploading the same content through different interfaces. This creates repetitive work and inconsistent execution.
@@ -78,7 +94,7 @@ Video Mover models these steps as composable tasks that can be automated, monito
 
 ## Capabilities
 
-- **Directory watching and job triggers**: continuously monitors source folders with Watchdog and starts processing jobs as new files arrive; supports unattended 24/7 operation.
+- **Directory watching and job triggers**: Record file changes in the log and process eligible media through scheduled jobs.
 - **Content differentiation toolbox**: a configurable FFmpeg/OpenCV processing chain covering auto subtitles, custom titles, background music (BGM), picture-in-picture (PIP), silent-clip removal, mirroring, rotation, cropping, fade in/out, quality adjustments, and dozens of visual operations such as background blur, frame swapping, color shifting, and texture noise. Every feature is independently configurable and freely composable, aimed at re-creation and asset-normalization scenarios.
 - **GPU acceleration**: uses NVIDIA hardware encoding on compatible machines to significantly shorten batch processing time.
 - **AI-assisted copy drafts**: integrates Alibaba Cloud Bailian LLM to analyze video content and draft titles and tags, which are reviewed by a human before publishing.
@@ -127,11 +143,11 @@ Core technologies: Python, FFmpeg, OpenCV, Playwright, Watchdog, APScheduler, an
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — Experimental video re-creation tool based on high-frame-rate blending
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — Netease Cloud Music desktop downloader: QR login, queue, ID3 tagging
 
-## Get in touch
+## Contact
 
-If Video Mover saved you time publishing videos, I’d appreciate a star. I’d also love to hear how you organize your footage and publishing schedule.
+If you’re interested in this project, consider giving it a star. Your support encourages me to keep improving it.
 
-My email and other projects are on [my GitHub profile](https://github.com/toki-plus). You’re welcome to email me about working together, too.
+If you’d like to learn more, share feedback, or discuss a collaboration, you can reach me through [my GitHub profile](https://github.com/toki-plus).
 
 ## License
 
